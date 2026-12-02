@@ -1,0 +1,11 @@
+{
+  "name": "@agent-workflow-studio/node-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.mjs",
+  "dependencies": {
+    "@agent-workflow-studio/workflow-core": "workspace:*",
+    "ajv": "^8.17.1"
+  }
+}

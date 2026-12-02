@@ -1,0 +1,17 @@
+{
+  "id": "copy",
+  "type": "llm",
+  "name": "生成风格化文案与画面提示",
+  "description": "输出标题、短文案、风格标签及原创图像提示词，不保证传播效果。",
+  "config": {
+    "systemPrompt": "你是原创视觉创意文案师。只输出 JSON：headline、caption、imagePrompt、styleTags。避免品牌、版权角色、真实人物肖像；不要保证爆款或引用未经验证的热度。imagePrompt 写清主体、构图、配色、材质和画幅，尽量减少画面中文字。",
+    "prompt": { "$template": ["主题：", { "$ref": "inputs.theme" }, "。已验证的创意角度和趋势证据：", { "$ref": "nodes.verify.outputs.result" }, "。生成短标题、适合分享的说明和一张高完成度原创竖版插画的英文 imagePrompt。"] },
+    "outputSchema": { "type": "object", "required": ["headline","caption","imagePrompt","styleTags"], "properties": { "headline": { "type": "string", "minLength": 2, "maxLength": 40 }, "caption": { "type": "string", "minLength": 2, "maxLength": 160 }, "imagePrompt": { "type": "string", "minLength": 20, "maxLength": 1800 }, "styleTags": { "type": "array", "items": { "type": "string" }, "maxItems": 6 } }, "additionalProperties": false },
+    "maxTokens": 3000,
+    "maxAttempts": 2,
+    "repairInvalidOutput": true,
+    "timeoutMs": 60000
+  },
+  "configSchema": { "type": "object", "required": ["systemPrompt","prompt","outputSchema","maxTokens","timeoutMs"], "properties": { "systemPrompt": { "type": "string" }, "prompt": { "type": "string", "minLength": 1, "maxLength": 32000 }, "outputSchema": { "type": "object" }, "maxTokens": { "type": "integer", "minimum": 1 }, "timeoutMs": { "type": "integer", "minimum": 1 }, "maxAttempts": { "const": 2 }, "repairInvalidOutput": { "const": true } }, "additionalProperties": false },
+  "outputSchema": { "type": "object", "required": ["value","model","tokens"], "properties": { "value": { "type": "object", "required": ["headline","caption","imagePrompt","styleTags"], "properties": { "headline": { "type": "string" }, "caption": { "type": "string" }, "imagePrompt": { "type": "string" }, "styleTags": { "type": "array", "items": { "type": "string" } } } }, "model": { "type": "string" }, "tokens": { "type": "integer", "minimum": 0 } }, "additionalProperties": false }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "save",
+  "type": "artifact",
+  "name": "保存测试题到素材库",
+  "description": "服务端二次校验 JSON，再按 Run/节点去重持久化，输出素材 ID。",
+  "config": { "kind": "quiz", "title": { "$ref": "inputs.theme" }, "value": { "$ref": "nodes.validate.outputs.result" } },
+  "configSchema": { "type": "object", "required": ["kind","title","value"], "properties": { "kind": { "const": "quiz" }, "title": { "type": "string", "minLength": 2, "maxLength": 80 }, "value": { "type": "object", "required": ["title","intro","dimensions","questions","results"], "properties": { "title": { "type": "string" }, "intro": { "type": "string" }, "dimensions": { "type": "array" }, "questions": { "type": "array" }, "results": { "type": "array" } } } }, "additionalProperties": false },
+  "outputSchema": { "type": "object", "properties": { "assetId": { "type": "string" }, "mimeType": { "const": "application/json" } }, "required": ["assetId","mimeType"], "additionalProperties": false }
+}

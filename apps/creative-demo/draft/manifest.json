@@ -1,0 +1,17 @@
+{
+  "id": "creative-image-demo",
+  "name": "主题创意图生成",
+  "description": "公开趋势证据、创意角度、短文案与图片生成后保存素材。",
+  "inputSchema": { "type": "object", "properties": { "theme": { "type": "string", "minLength": 2, "maxLength": 80 } }, "required": ["theme"], "additionalProperties": false },
+  "outputSchema": { "type": "object" },
+  "contractMode": "strict",
+  "runPolicy": { "maxConcurrency": 3, "maxDurationMs": 360000, "maxTokens": 12000 },
+  "edges": [
+    { "from": "start", "to": "trends" },
+    { "from": "trends", "to": "analysis" },
+    { "from": "analysis", "to": "verify" },
+    { "from": "verify", "to": "copy" },
+    { "from": "copy", "to": "render" },
+    { "from": "render", "to": "end" }
+  ]
+}

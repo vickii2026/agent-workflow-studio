@@ -1,0 +1,1 @@
+{"id":"start","type":"start","name":"接收测试主题","description":"校验用户主题并固定本次流程输入。","outputSchema":{"type":"object","additionalProperties":false}}

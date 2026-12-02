@@ -1,0 +1,16 @@
+{
+  "id": "generate",
+  "type": "llm",
+  "name": "生成主题测试题",
+  "description": "模型生成 7 题、每题 4 选项，以及 4 个维度的结果文案。",
+  "config": {
+    "systemPrompt": "你是原创互动测试的内容设计师。只输出 JSON，不使用已有品牌、歌词、人物或图片素材。生成 4 个清晰不同的维度、7 道题，每题 4 个选项且每项恰好对应一个维度；每个维度对应一个结果。不要声称心理诊断准确性。",
+    "prompt": { "$template": ["为主题「", { "$ref": "inputs.theme" }, "」设计轻量互动测试。JSON 字段为 title、intro、dimensions（4 个非空字符串）、questions（7 个元素，每个有 prompt 和 options；options 为 4 个 {text,dimension}）、results（4 个 {dimension,title,description}）。选项维度必须来自 dimensions，题干和结果要有分享感但不能夸张承诺。"] },
+    "outputSchema": {"type":"object","properties":{"title":{"type":"string","minLength":1,"maxLength":40},"intro":{"type":"string","minLength":1,"maxLength":140},"dimensions":{"type":"array","items":{"type":"string","minLength":1,"maxLength":16},"minItems":4,"maxItems":4,"uniqueItems":true},"questions":{"type":"array","items":{"type":"object","properties":{"prompt":{"type":"string","minLength":1,"maxLength":100},"options":{"type":"array","items":{"type":"object","properties":{"text":{"type":"string","minLength":1,"maxLength":80},"dimension":{"type":"string","minLength":1,"maxLength":16}},"required":["text","dimension"],"additionalProperties":false},"minItems":4,"maxItems":4}},"required":["prompt","options"],"additionalProperties":false},"minItems":7,"maxItems":7},"results":{"type":"array","items":{"type":"object","properties":{"dimension":{"type":"string","minLength":1,"maxLength":16},"title":{"type":"string","minLength":1,"maxLength":40},"description":{"type":"string","minLength":1,"maxLength":250}},"required":["dimension","title","description"],"additionalProperties":false},"minItems":4,"maxItems":4}},"required":["title","intro","dimensions","questions","results"],"additionalProperties":false},
+    "maxOutputTokens": 3600,
+    "maxTokens": 6000,
+    "timeoutMs": 60000
+  },
+  "configSchema": {"type":"object","required":["systemPrompt","prompt","outputSchema","maxTokens","timeoutMs"],"properties":{"systemPrompt":{"type":"string"},"prompt":{"type":"string","minLength":1,"maxLength":32000},"outputSchema":{"type":"object"},"maxTokens":{"type":"integer","minimum":1},"timeoutMs":{"type":"integer","minimum":1},"maxOutputTokens":{"type":"integer","minimum":1,"maximum":6000}},"additionalProperties":false},
+  "outputSchema": { "type": "object", "required": ["value","model","tokens"], "properties": { "value": { "type": "object", "required": ["title","intro","dimensions","questions","results"], "properties": { "title": { "type": "string" }, "intro": { "type": "string" }, "dimensions": { "type": "array" }, "questions": { "type": "array" }, "results": { "type": "array" } } }, "model": { "type": "string" }, "tokens": { "type": "integer", "minimum": 0 } }, "additionalProperties": false }
+}

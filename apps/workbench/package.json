@@ -1,0 +1,13 @@
+{
+  "name": "@agent-workflow-studio/workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@agent-workflow-studio/workflow-sdk": "workspace:*",
+    "@xyflow/react": "^12.12.1",
+    "lucide-react": "^1.69.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

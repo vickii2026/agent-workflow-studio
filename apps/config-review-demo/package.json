@@ -1,0 +1,6 @@
+{
+  "name": "@agent-workflow-studio/config-review-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module"
+}

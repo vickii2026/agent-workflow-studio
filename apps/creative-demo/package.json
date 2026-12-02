@@ -1,0 +1,1 @@
+{"name":"@agent-workflow-studio/creative-demo","version":"0.1.0","private":true,"type":"module","dependencies":{"@resvg/resvg-js":"^2.6.2","fast-xml-parser":"^5.12.0","undici":"^6.29.1"}}

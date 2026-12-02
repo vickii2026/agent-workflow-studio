@@ -1,0 +1,9 @@
+{
+  "id": "trends",
+  "type": "tool",
+  "name": "读取公开趋势候选",
+  "description": "从固定公开 RSS 读取最多 12 条带来源的候选；失败时明确标记 unavailable。",
+  "config": { "tool": "creative-lab.trending@1", "arguments": { "theme": { "$ref": "inputs.theme" } }, "timeoutMs": 12000 },
+  "configSchema": { "type": "object", "required": ["tool","arguments","timeoutMs"], "properties": { "tool": { "const": "creative-lab.trending@1" }, "arguments": { "type": "object", "required": ["theme"], "properties": { "theme": { "type": "string", "minLength": 2, "maxLength": 80 } }, "additionalProperties": false }, "timeoutMs": { "type": "integer", "minimum": 1, "maximum": 60000 } }, "additionalProperties": false },
+  "outputSchema": { "type": "object", "required": ["result"], "properties": { "result": { "type": "object", "required": ["status","source","fetchedAt","signals"], "properties": { "status": { "enum": ["fresh","unavailable"] }, "source": { "type": "string" }, "fetchedAt": { "type": "string" }, "signals": { "type": "array", "maxItems": 12 } } } }, "additionalProperties": false }
+}

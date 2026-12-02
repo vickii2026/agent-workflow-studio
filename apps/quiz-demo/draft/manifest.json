@@ -1,0 +1,16 @@
+{
+  "id": "quiz-creation-demo",
+  "name": "主题测试题生成",
+  "description": "从主题生成结构化测试题，经确定性校验后保存为 JSON 素材。",
+  "inputSchema": { "type": "object", "properties": { "theme": { "type": "string", "minLength": 2, "maxLength": 80 } }, "required": ["theme"], "additionalProperties": false },
+  "outputSchema": { "type": "object" },
+  "contractMode": "strict",
+  "runPolicy": { "maxConcurrency": 3, "maxDurationMs": 120000, "maxTokens": 9000 },
+  "edges": [
+    { "from": "start", "to": "generate" },
+    { "from": "generate", "to": "diagnose" },
+    { "from": "diagnose", "to": "validate" },
+    { "from": "validate", "to": "save" },
+    { "from": "save", "to": "end" }
+  ]
+}

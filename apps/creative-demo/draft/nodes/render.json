@@ -1,0 +1,9 @@
+{
+  "id": "render",
+  "type": "image",
+  "name": "生成并保存原创图片",
+  "description": "优先调用图片模型。仅在接口限流时转为 AI 设计、服务端绘制的 PNG；素材记录实际生成方式。",
+  "config": {"theme":{"$ref":"inputs.theme"},"prompt":{"$ref":"nodes.copy.outputs.value.imagePrompt"},"copy":{"$ref":"nodes.copy.outputs.value"},"trend":{"$ref":"nodes.verify.outputs.result"},"fallback":"ai-vector"},
+  "configSchema": {"type":"object","required":["theme","prompt","copy","trend"],"properties":{"theme":{"type":"string","minLength":2,"maxLength":80},"prompt":{"type":"string","minLength":20,"maxLength":1800},"copy":{"type":"object","required":["headline","caption","imagePrompt","styleTags"],"properties":{"headline":{"type":"string"},"caption":{"type":"string"},"imagePrompt":{"type":"string"},"styleTags":{"type":"array"}}},"trend":{"type":"object","required":["confidence","sourceStatus"],"properties":{"confidence":{"type":"string"},"sourceStatus":{"type":"string"}}},"fallback":{"const":"ai-vector"}},"additionalProperties":false},
+  "outputSchema": {"type":"object","properties":{"assetId":{"type":"string"},"mimeType":{"const":"image/png"},"tokens":{"type":"integer","minimum":0}},"required":["assetId","mimeType"],"additionalProperties":false}
+}

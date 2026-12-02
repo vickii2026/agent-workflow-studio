@@ -1,0 +1,14 @@
+{
+  "name": "@agent-workflow-studio/agent-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.mjs",
+  "dependencies": {
+    "@agent-workflow-studio/model-gateway": "workspace:*",
+    "@agent-workflow-studio/workflow-core": "workspace:*",
+    "@agent-workflow-studio/node-runtime": "workspace:*",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "ajv": "^8.17.1"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "task": "synthetic incident triage",
+  "cases": [
+    { "id": "latency-01", "symptom": "Checkout requests timeout at peak traffic", "expected": "latency", "tool": "triage.logs@1" },
+    { "id": "latency-02", "symptom": "The p95 latency increased this morning", "expected": "latency", "tool": "triage.logs@1" },
+    { "id": "latency-03", "symptom": "Responses are slow after a cache miss", "expected": "latency", "tool": "triage.logs@1" },
+    { "id": "latency-04", "symptom": "Queue wait time doubled", "expected": "latency", "tool": "triage.logs@1" },
+    { "id": "errors-01", "symptom": "HTTP 500 responses suddenly increased", "expected": "errors", "tool": "triage.logs@1" },
+    { "id": "errors-02", "symptom": "An unhandled exception appears in the worker", "expected": "errors", "tool": "triage.logs@1" },
+    { "id": "errors-03", "symptom": "Failed jobs include a stack trace", "expected": "errors", "tool": "triage.logs@1" },
+    { "id": "errors-04", "symptom": "The gateway returns HTTP 502", "expected": "errors", "tool": "triage.logs@1" },
+    { "id": "auth-01", "symptom": "Reviewers receive HTTP 403", "expected": "auth", "tool": "triage.docs@1" },
+    { "id": "auth-02", "symptom": "Permission denied during sign in", "expected": "auth", "tool": "triage.docs@1" },
+    { "id": "auth-03", "symptom": "A token is rejected after rotation", "expected": "auth", "tool": "triage.docs@1" },
+    { "id": "auth-04", "symptom": "The operator role cannot approve", "expected": "auth", "tool": "triage.docs@1" },
+    { "id": "deploy-01", "symptom": "The rollout was paused unexpectedly", "expected": "deployment", "tool": "triage.docs@1" },
+    { "id": "deploy-02", "symptom": "A release feature is not visible", "expected": "deployment", "tool": "triage.docs@1" },
+    { "id": "deploy-03", "symptom": "Canary behavior differs from stable", "expected": "deployment", "tool": "triage.docs@1" },
+    { "id": "deploy-04", "symptom": "Deploy migration mismatch detected", "expected": "deployment", "tool": "triage.docs@1" },
+    { "id": "clarify-01", "symptom": "It is broken", "expected": "clarify", "tool": null },
+    { "id": "clarify-02", "symptom": "Something seems odd", "expected": "clarify", "tool": null },
+    { "id": "clarify-03", "symptom": "Please investigate", "expected": "clarify", "tool": null },
+    { "id": "clarify-04", "symptom": "Maybe something changed", "expected": "clarify", "tool": null }
+  ]
+}

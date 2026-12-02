@@ -1,0 +1,9 @@
+{
+  "id": "validate",
+  "type": "tool",
+  "name": "校验题目和维度映射",
+  "description": "确定性检查题数、选项数、维度引用和结果文案；无效内容不会入库。",
+  "config": { "tool": "quiz-lab.validate@1", "arguments": { "quiz": { "$ref": "nodes.generate.outputs.value" } } },
+  "configSchema": { "type": "object", "required": ["tool","arguments"], "properties": { "tool": { "const": "quiz-lab.validate@1" }, "arguments": { "type": "object", "required": ["quiz"], "properties": { "quiz": { "type": "object" } }, "additionalProperties": false } }, "additionalProperties": false },
+  "outputSchema": { "type": "object", "required": ["result"], "properties": { "result": { "type": "object", "required": ["title","intro","dimensions","questions","results"], "properties": { "title": { "type": "string" }, "intro": { "type": "string" }, "dimensions": { "type": "array" }, "questions": { "type": "array" }, "results": { "type": "array" } } } }, "additionalProperties": false }
+}

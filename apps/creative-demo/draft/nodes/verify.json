@@ -1,0 +1,9 @@
+{
+  "id": "verify",
+  "type": "tool",
+  "name": "核验趋势证据",
+  "description": "确定性校验选中的信号 ID 确实来自本次 RSS 响应，阻断伪造来源。",
+  "config": { "tool": "creative-lab.verify-trend@1", "arguments": { "analysis": { "$ref": "nodes.analysis.outputs.value" }, "trends": { "$ref": "nodes.trends.outputs.result" } } },
+  "configSchema": { "type": "object", "required": ["tool","arguments"], "properties": { "tool": { "const": "creative-lab.verify-trend@1" }, "arguments": { "type": "object", "required": ["analysis","trends"], "properties": { "analysis": { "type": "object" }, "trends": { "type": "object" } }, "additionalProperties": false } }, "additionalProperties": false },
+  "outputSchema": { "type": "object", "required": ["result"], "properties": { "result": { "type": "object", "required": ["angle","selectedSignals","confidence","sourceStatus","fetchedAt"], "properties": { "angle": { "type": "string" }, "selectedSignals": { "type": "array" }, "confidence": { "enum": ["supported","theme_only"] }, "sourceStatus": { "enum": ["fresh","unavailable"] }, "fetchedAt": { "type": "string" } } } }, "additionalProperties": false }
+}

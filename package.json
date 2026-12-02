@@ -1,0 +1,47 @@
+{
+  "name": "agent-workflow-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "dev:api": "node --env-file=.env.local --import tsx apps/server/src/main.ts",
+    "dev:web": "pnpm build:sdk && vite --config apps/workbench/vite.config.ts",
+    "db:setup-local": "node scripts/setup-local-db.mjs",
+    "auth:init-local": "node scripts/init-local-auth.mjs",
+    "db:init": "node --env-file=.env.local apps/server/src/init-db.mjs",
+    "db:seed": "node --env-file=.env.local apps/server/src/seed-demo.mjs",
+    "workflow:accept": "node --env-file=.env.local scripts/accept-workflow.mjs",
+    "demos:build": "node scripts/build-demo-workflows.mjs",
+    "eval:fixture": "node scripts/run-eval.mjs",
+    "eval:quiz": "node scripts/eval-quiz.mjs",
+    "typecheck:server": "tsc -p apps/server/tsconfig.json",
+    "build:sdk": "node scripts/build-sdk.mjs && tsc -p packages/workflow-sdk/tsconfig.json",
+    "build:workbench": "pnpm build:sdk && tsc -p apps/workbench/tsconfig.json && vite build --config apps/workbench/vite.config.ts",
+    "test": "node --import tsx --test tools/*.test.mjs",
+    "privacy": "node scripts/check-public.mjs",
+    "export:public": "node scripts/check-public.mjs --export",
+    "smoke:sdk": "node scripts/smoke-sdk.mjs",
+    "verify": "pnpm test && pnpm typecheck:server && pnpm build:workbench && pnpm smoke:sdk && pnpm privacy"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@agent-workflow-studio/workflow-core": "workspace:*",
+    "@agent-workflow-studio/node-runtime": "workspace:*",
+    "@agent-workflow-studio/model-gateway": "workspace:*",
+    "@agent-workflow-studio/agent-runtime": "workspace:*",
+    "@agent-workflow-studio/eval-runtime": "workspace:*",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.5",
+    "zod": "^4.6.7"
+  }
+}

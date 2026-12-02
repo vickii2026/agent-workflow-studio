@@ -1,0 +1,9 @@
+{
+  "id": "diagnose", "type": "tool", "name": "诊断测试题并留存证据",
+  "description": "返回首条违规规则与字段位置；诊断完成不等于通过入库校验。",
+  "config": { "tool": "quiz-lab.diagnose@1", "arguments": { "quiz": { "$ref": "nodes.generate.outputs.value" } } },
+  "configSchema": { "type": "object", "required": ["tool","arguments"], "properties": { "tool": { "const": "quiz-lab.diagnose@1" }, "arguments": { "type": "object", "required": ["quiz"], "properties": { "quiz": { "type": "object" } }, "additionalProperties": false } }, "additionalProperties": false },
+  "outputSchema": { "type": "object", "required": ["result"], "properties": { "result": {
+    "type": "object", "required": ["pass","issues"], "properties": { "pass": { "type": "boolean" }, "issues": { "type": "array", "maxItems": 1, "items": { "type": "object", "required": ["rule","path"], "properties": { "rule": { "type": "string" }, "path": { "type": "string" } }, "additionalProperties": false } } }, "additionalProperties": false
+  } }, "additionalProperties": false }
+}
