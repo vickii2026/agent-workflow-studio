@@ -2,7 +2,7 @@
 
 **把模型生成的候选内容，变成业务系统能验收、保存和追溯的结果。** Agent Workflow Studio 是一个可在受控单机部署的 AI 工作流平台：业务页面通过 SDK 发起任务，服务端运行固定版本的流程，工作台展示节点状态、失败原因和最终素材。
 
-**技术栈：** React · TypeScript / JavaScript · Node.js / NestJS · MySQL / Sequelize · pnpm monorepo
+**技术栈：** React · NestJS 11 / Express · LangChain JS / LangGraph · MCP · Sequelize 6 / MySQL · pnpm monorepo
 
 [看测试题案例](#案例从主题到可用题库) · [看架构取舍](#架构与取舍) · [本地运行](#本地运行) · [SDK 接入](packages/workflow-sdk/README.md)
 
@@ -37,8 +37,13 @@ flowchart LR
   API --> Runtime[调度器与节点执行器]
   Runtime --> DB
   Runtime --> Gateway[模型网关]
+  Runtime --> Agent[LangGraph Agent 节点]
+  Agent --> Gateway
+  Agent --> Tools
   Runtime --> Tools[工具注册表与 MCP]
 ```
+
+**两层编排，各管一件事。** 外层调度器回答“哪些业务节点可以执行，进程重启后从哪里继续”，以 MySQL 检查点为准；内层 LangGraph 回答“当前 Agent 下一步调工具还是结束”，状态只在这次节点调用内有效。恢复并不保证从某一次模型对话中间继续。文本生成使用 LangChain 的模型适配器；工具执行仍经过服务端权限和 Schema 校验。
 
 | 工程难点 | 实现与业务价值 |
 | --- | --- |

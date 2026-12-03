@@ -65,7 +65,7 @@ test('agent stops on explicit completion and retains observations', async () => 
 
 test('agent bounds turns, tokens, cost, time and repeated calls', async () => {
   const tools = createToolRegistry();
-  const limits = { maxTurns: 2, maxToolCalls: 2, maxTokens: 20, maxCostMicroUsd: 3, timeoutMs: 30 };
+  const limits = { maxTurns: 2, maxToolCalls: 2, maxTokens: 20, maxCostMicroUsd: 3, timeoutMs: 2000 };
   const ctx = { appId: 'demo', permissions: [] };
   const call = { kind: 'tool', calls: [{ id: 'one', name: 'absent@1', arguments: {} }], usage: { inputTokens: 10, outputTokens: 5, costMicroUsd: 2 } };
   const token = await runBoundedAgent({ model: { step: async () => call }, tools, context: ctx, prompt: 'x', limits });
@@ -74,7 +74,7 @@ test('agent bounds turns, tokens, cost, time and repeated calls', async () => {
   assert.equal(cost.status, 'COST_LIMIT');
   const turn = await runBoundedAgent({ model: { step: async () => ({ kind: 'continue', usage: { inputTokens: 1, outputTokens: 1, costMicroUsd: 0 } }) }, tools, context: ctx, prompt: 'x', limits: { ...limits, maxTokens: 100, maxCostMicroUsd: 100 } });
   assert.equal(turn.status, 'TURN_LIMIT');
-  const time = await runBoundedAgent({ model: { step: async ({ signal }) => new Promise((_, reject) => signal.addEventListener('abort', () => reject(Error('abort')), { once: true })) }, tools, context: ctx, prompt: 'x', limits });
+  const time = await runBoundedAgent({ model: { step: async ({ signal }) => new Promise((_, reject) => signal.addEventListener('abort', () => reject(Error('abort')), { once: true })) }, tools, context: ctx, prompt: 'x', limits: { ...limits, timeoutMs: 30 } });
   assert.equal(time.status, 'TIME_LIMIT');
 });
 
@@ -144,6 +144,9 @@ test('two applications share one tool runtime without cross-app access or publis
   const incident = { appId: 'incident-analysis-demo', permissions: ['incident-read'] };
   assert.equal((await tools.invoke('config-review-demo.query@1', { value: 'example' }, config)).data.value, 'draft');
   assert.equal((await tools.invoke('incident-analysis-demo.logs@1', { value: 'case' }, incident)).ok, true);
+  const search = value => tools.invoke('incident-analysis-demo.documents@1', { value }, incident);
+  assert.match((await search('latency timeout')).data.value, /^queue-delay:/);
+  assert.equal((await search('unmatchedxyz')).data.value, 'No matching synthetic runbook.');
   assert.equal((await tools.invoke('config-review-demo.query@1', { value: 'example' }, incident)).code, 'TOOL_NOT_FOUND');
   assert.equal((await tools.invoke('config-review-demo.simulate-publish@1', { value: 'x' }, config)).code, 'APPROVAL_REQUIRED');
 });

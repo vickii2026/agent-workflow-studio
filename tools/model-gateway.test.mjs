@@ -4,6 +4,9 @@ import { createModelGateway, ModelGatewayError } from '../packages/model-gateway
 
 const env = { DEEPSEEK_API_KEY: 'test-deepseek-secret', OPENAI_API_KEY: 'test-openai-secret' };
 const messages = [{ role: 'user', content: 'Reply with OK.' }];
+const reply = (content = 'OK', finish_reason = 'stop', usage) => Response.json({
+  choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason }], usage,
+});
 
 test('default and per-request model selection isolate provider credentials', async () => {
   const calls = [];
@@ -11,10 +14,7 @@ test('default and per-request model selection isolate provider credentials', asy
     env,
     fetchImpl: async (url, options) => {
       calls.push({ url, options });
-      return new Response(JSON.stringify({
-        choices: [{ message: { content: 'OK' }, finish_reason: 'stop' }],
-        usage: { prompt_tokens: 3, completion_tokens: 1, total_tokens: 4 },
-      }), { status: 200 });
+      return reply('OK', 'stop', { prompt_tokens: 3, completion_tokens: 1, total_tokens: 4 });
     },
   });
 
@@ -26,9 +26,10 @@ test('default and per-request model selection isolate provider credentials', asy
   assert.deepEqual(first.usage, { inputTokens: 3, outputTokens: 1, totalTokens: 4 });
   assert.equal(calls[0].url, 'https://api.deepseek.com/chat/completions');
   assert.equal(calls[1].url, 'https://api.openai.com/v1/chat/completions');
-  assert.equal(calls[0].options.headers.Authorization, 'Bearer test-deepseek-secret');
-  assert.equal(calls[1].options.headers.Authorization, 'Bearer test-openai-secret');
+  assert.equal(new Headers(calls[0].options.headers).get('authorization'), 'Bearer test-deepseek-secret');
+  assert.equal(new Headers(calls[1].options.headers).get('authorization'), 'Bearer test-openai-secret');
   assert.equal(JSON.parse(calls[0].options.body).thinking.type, 'disabled');
+  assert.equal(JSON.parse(calls[0].options.body).max_tokens, 1024);
   assert.equal(JSON.parse(calls[1].options.body).reasoning_effort, 'none');
   assert.equal(gateway.listModels().length, 5);
   assert.equal(JSON.stringify(first).includes('secret'), false);
@@ -40,7 +41,7 @@ test('all five models have explicit API model ids and provider settings', async 
     env,
     fetchImpl: async (_url, options) => {
       requests.push(JSON.parse(options.body));
-      return new Response(JSON.stringify({ choices: [{ message: { content: 'OK' }, finish_reason: 'stop' }] }), { status: 200 });
+      return reply();
     },
   });
   for (const model of ['deepseek-flash', 'deepseek-v4-pro', 'gpt-6-astra', 'gpt-6-sol', 'gpt-6-luna']) {
@@ -71,15 +72,11 @@ test('missing key, unknown model, invalid messages and upstream errors fail clos
 test('upstream status and malformed success are sanitized', async () => {
   const rateLimited = createModelGateway({ env, fetchImpl: async () => new Response('secret test-deepseek-secret', { status: 429 }) });
   await assert.rejects(() => rateLimited.generate({ messages }), { code: 'MODEL_RATE_LIMITED' });
-  const malformed = createModelGateway({ env, fetchImpl: async () => new Response('{}', { status: 200 }) });
+  const malformed = createModelGateway({ env, fetchImpl: async () => Response.json({}) });
   await assert.rejects(() => malformed.generate({ messages }), { code: 'MODEL_RESPONSE_INVALID' });
-  const truncated = createModelGateway({ env, fetchImpl: async () => new Response(JSON.stringify({
-    choices: [{ message: { content: 'partial' }, finish_reason: 'length' }],
-  }), { status: 200 }) });
+  const truncated = createModelGateway({ env, fetchImpl: async () => reply('partial', 'length') });
   await assert.rejects(() => truncated.generate({ messages }), { code: 'MODEL_OUTPUT_TRUNCATED' });
-  const filtered = createModelGateway({ env, fetchImpl: async () => new Response(JSON.stringify({
-    choices: [{ message: { content: 'partial' }, finish_reason: 'content_filter' }],
-  }), { status: 200 }) });
+  const filtered = createModelGateway({ env, fetchImpl: async () => reply('partial', 'content_filter') });
   await assert.rejects(() => filtered.generate({ messages }), { code: 'MODEL_OUTPUT_INCOMPLETE' });
 });
 
@@ -87,7 +84,7 @@ test('Astra receives a larger default output budget and cancellation propagates'
   let body;
   const gateway = createModelGateway({ env, fetchImpl: async (_url, options) => {
     body = JSON.parse(options.body);
-    return new Response(JSON.stringify({ choices: [{ message: { content: 'OK' }, finish_reason: 'stop' }] }), { status: 200 });
+    return reply();
   } });
   await gateway.generate({ model: 'gpt-6-astra', messages });
   assert.equal(body.max_completion_tokens, 4096);

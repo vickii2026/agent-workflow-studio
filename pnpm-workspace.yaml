@@ -3,5 +3,8 @@ packages:
   - 'demos/*'
   - 'packages/*'
 
+# Keep optional provider integrations out of the runtime dependency graph.
+autoInstallPeers: false
+
 onlyBuiltDependencies:
   - esbuild

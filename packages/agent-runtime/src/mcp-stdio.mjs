@@ -1,5 +1,6 @@
-import { Client } from '@modelcontextprotocol/client';
-import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { loadMcpTools } from '@langchain/mcp-adapters';
 
 export function createStdioMcpConnector({ catalog }) {
   if (!catalog || typeof catalog !== 'object') throw Error('INVALID_MCP_CATALOG');
@@ -19,14 +20,15 @@ export function createStdioMcpConnector({ catalog }) {
     signal?.addEventListener('abort', onAbort, { once: true });
     try {
       await client.connect(transport);
-      const { tools } = await client.listTools();
-      if (!expectedTools.every(item => tools.some(remote => remote.name === item.name))) throw Error('MCP_TOOL_MISSING');
+      const discovered = await loadMcpTools(serverId, client, { prefixToolNameWithServerName: false, throwOnLoadError: true });
+      const allowed = new Map(discovered.filter(tool => expectedTools.some(item => item.name === tool.name)).map(tool => [tool.name, tool]));
+      if (!expectedTools.every(item => allowed.has(item.name))) throw Error('MCP_TOOL_MISSING');
       return {
         async callTool(name, args) {
-          if (!expectedTools.some(item => item.name === name)) throw Error('MCP_TOOL_NOT_ALLOWED');
-          const result = await client.callTool({ name, arguments: args });
-          if (result.isError || result.content?.length !== 1 || result.content[0].type !== 'text') throw Error('MCP_TOOL_FAILED');
-          return JSON.parse(result.content[0].text);
+          if (!allowed.has(name) || signal?.aborted) throw Error('MCP_TOOL_NOT_ALLOWED');
+          const result = await allowed.get(name).invoke(args, { signal });
+          if (typeof result !== 'string') throw Error('MCP_TOOL_FAILED');
+          return JSON.parse(result);
         },
         close,
       };

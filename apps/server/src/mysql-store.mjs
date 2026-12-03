@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { DataTypes, Op, Sequelize } from 'sequelize';
+import { DataTypes, Op } from 'sequelize';
+import { Sequelize } from 'sequelize-typescript';
 import { createDurabilityStore, defineDurabilityModels } from './mysql-durability.mjs';
 import { createAssetStore, defineAssetModel } from './asset-store.mjs';
 import { acceptanceStore, defineAcceptance } from './acceptance-store.mjs';

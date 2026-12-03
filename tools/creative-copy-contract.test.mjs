@@ -13,7 +13,7 @@ function harness(responses, overrides) {
   const bodies = [];
   const gateway = createModelGateway({ env: { DEEPSEEK_API_KEY: 'fixture' }, fetchImpl: async (_url, options) => {
     bodies.push(JSON.parse(options.body));
-    return Response.json({ choices: [{ message: { content: responses[bodies.length - 1] }, finish_reason: 'stop' }],
+    return Response.json({ choices: [{ index: 0, message: { role: 'assistant', content: responses[bodies.length - 1] }, finish_reason: 'stop' }],
       usage: { total_tokens: 100 } });
   } });
   const registry = createServerRuntime({ gateway }).registryFor({ workflow: { id: 'creative-image-demo' } });

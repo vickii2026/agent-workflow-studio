@@ -1,5 +1,7 @@
 # Public Model Gateway
 
+Text generation uses LangChain's `ChatOpenAICompletions` and typed messages. The gateway checks the final serialized request against the configured window, sets the output cap, disables both SDK and LangChain retries, and preserves missing upstream usage as unknown. The native Agent tool-call adapters remain protocol-specific so a replay preserves provider call IDs and reasoning items. Neither path requires a hosted tracing service; leave external tracing disabled for private inputs.
+
 `packages/model-gateway/src/index.mjs` provides a server-side text adapter and native Function Calling adapters. The Nest HTTP runtime wires them into published `llm` and `agent` nodes. DeepSeek, GPT-6 Sol and GPT-6 Luna use Chat Completions for tool calls; GPT-6 Astra uses stateless Responses (`store:false`) and replays function outputs plus encrypted reasoning items. This protocol split follows the [official GPT-6 guidance](https://developers.openai.com/api/docs/guides/latest-model) and [reasoning-state guidance](https://developers.openai.com/api/docs/guides/reasoning). Model selection is per node/run and does not mutate another request; live calls still require server-side keys and account access.
 
 | Provider | Allowed model IDs | Server environment key |

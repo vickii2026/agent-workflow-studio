@@ -8,7 +8,11 @@
     "@agent-workflow-studio/model-gateway": "workspace:*",
     "@agent-workflow-studio/workflow-core": "workspace:*",
     "@agent-workflow-studio/node-runtime": "workspace:*",
-    "@modelcontextprotocol/client": "^2.4.0",
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.6",
+    "@langchain/mcp-adapters": "^1.1.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76",
     "ajv": "^8.17.1"
   }
 }
