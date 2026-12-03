@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { compileWorkflow, createWorkflowRepository, validateIntegration } from '../packages/workflow-core/src/index.mjs';
-import { manifest as configManifest, toolProvider as configTools, policyAdapter as configPolicy } from '../apps/config-review-demo/src/registration.mjs';
-import { manifest as incidentManifest, toolProvider as incidentTools, policyAdapter as incidentPolicy } from '../apps/incident-analysis-agent/src/registration.mjs';
+import { manifest as configManifest, toolProvider as configTools, policyAdapter as configPolicy } from '../demos/config-review-demo/src/registration.mjs';
+import { manifest as incidentManifest, toolProvider as incidentTools, policyAdapter as incidentPolicy } from '../demos/incident-analysis-agent/src/registration.mjs';
 
 const node = (id, type, config = {}) => ({ id, type, config });
 const base = () => ({ id: 'sample-flow', inputSchema: { type: 'object', properties: { prompt: { type: 'string' } } },

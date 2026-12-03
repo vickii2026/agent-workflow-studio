@@ -1,6 +1,6 @@
 import { createWorkflowRepository, validateIntegration } from '../packages/workflow-core/src/index.mjs';
-import * as configReview from '../apps/config-review-demo/src/registration.mjs';
-import * as incidentAnalysis from '../apps/incident-analysis-agent/src/registration.mjs';
+import * as configReview from '../demos/config-review-demo/src/registration.mjs';
+import * as incidentAnalysis from '../demos/incident-analysis-agent/src/registration.mjs';
 
 const registrations = [configReview, incidentAnalysis];
 for (const registration of registrations) validateIntegration(registration);

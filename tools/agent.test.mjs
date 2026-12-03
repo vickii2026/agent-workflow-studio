@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { createToolRegistry, createMcpRegistry, runBoundedAgent, createAgentExecutors } from '../packages/agent-runtime/src/index.mjs';
 import { createWorkflowRepository } from '../packages/workflow-core/src/index.mjs';
 import { startWorkflowRun } from '../packages/node-runtime/src/index.mjs';
-import { registerConfigReviewTools } from '../apps/config-review-demo/src/tools.mjs';
-import { registerIncidentTools } from '../apps/incident-analysis-agent/src/tools.mjs';
+import { registerConfigReviewTools } from '../demos/config-review-demo/src/tools.mjs';
+import { registerIncidentTools } from '../demos/incident-analysis-agent/src/tools.mjs';
 import { createToolCallingModel } from '../packages/model-gateway/src/index.mjs';
 import { createStdioMcpConnector } from '../packages/agent-runtime/src/mcp-stdio.mjs';
 
@@ -230,7 +230,7 @@ test('MCP connector failure is sanitized and connected client is closed', async 
 
 test('official MCP SDK connects to allowlisted stdio fixture and calls through Tool Runtime', async () => {
   const connect = createStdioMcpConnector({ catalog: { fixture: { command: process.execPath,
-    args: ['tools/fixtures/read-only-mcp-server.mjs'], credentialRef: 'fixture-env' } } });
+    args: ['demos/read-only-mcp-server.mjs'], credentialRef: 'fixture-env' } } });
   const mcp = createMcpRegistry({ allowedServerIds: ['fixture'], connect });
   mcp.register({ appId: 'demo', serverId: 'fixture', credentialRef: 'fixture-env', tools: [{ name: 'lookup', version: 1,
     inputSchema: object, outputSchema: object, permission: 'read', risk: 'read' }] });
@@ -242,7 +242,7 @@ test('official MCP SDK connects to allowlisted stdio fixture and calls through T
 
 test('MCP stdio client is closed when a tool call times out', async () => {
   const connect = createStdioMcpConnector({ catalog: { fixture: { command: process.execPath,
-    args: ['tools/fixtures/read-only-mcp-server.mjs'], credentialRef: 'fixture-env' } } });
+    args: ['demos/read-only-mcp-server.mjs'], credentialRef: 'fixture-env' } } });
   const mcp = createMcpRegistry({ allowedServerIds: ['fixture'], connect });
   mcp.register({ appId: 'demo', serverId: 'fixture', credentialRef: 'fixture-env', tools: [{ name: 'slow', version: 1,
     inputSchema: object, outputSchema: object, permission: 'read', risk: 'read' }] });

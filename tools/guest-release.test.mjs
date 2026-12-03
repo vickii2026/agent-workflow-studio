@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { loadWorkflowDraft } from '../scripts/draft-builder.mjs';
 
 test('released quiz draft is guest-eligible only with opt-in; a repair tool is never eligible', async () => {
-  const { workflow } = await loadWorkflowDraft(fileURLToPath(new URL('../apps/quiz-demo/draft/', import.meta.url)));
+  const { workflow } = await loadWorkflowDraft(fileURLToPath(new URL('../demos/quiz-demo/draft/', import.meta.url)));
   assert.equal(guestCanRun(workflow, false), false);
   assert.equal(guestCanRun(workflow, true), true);
   const unapproved = { ...workflow, nodes: [...workflow.nodes, { type: 'tool', config: { tool: 'quiz-lab.repair@1' } }] };

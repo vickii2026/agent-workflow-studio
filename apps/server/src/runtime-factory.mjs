@@ -4,12 +4,12 @@ import { createAgentExecutors, createMcpRegistry, createStdioMcpConnector,
 import { createModelGateway, createToolCallingModel } from '@agent-workflow-studio/model-gateway';
 import { RuntimeError, startWorkflowRun } from '@agent-workflow-studio/node-runtime';
 import { hashCandidate } from './mysql-durability.mjs';
-import { registerConfigReviewTools } from '../../config-review-demo/src/tools.mjs';
-import { registerIncidentTools } from '../../incident-analysis-agent/src/tools.mjs';
-import { inspectQuiz, validateQuiz } from '../../quiz-demo/src/validate.mjs';
-import { createTrendsProvider, verifyTrendSelection } from '../../creative-demo/src/trends.mjs';
-import { createImageGateway } from '../../creative-demo/src/image-gateway.mjs';
-import { designIllustration } from '../../creative-demo/src/illustration.mjs';
+import { registerConfigReviewTools } from '../../../demos/config-review-demo/src/tools.mjs';
+import { registerIncidentTools } from '../../../demos/incident-analysis-agent/src/tools.mjs';
+import { inspectQuiz, validateQuiz } from '../../../demos/quiz-demo/src/validate.mjs';
+import { createTrendsProvider, verifyTrendSelection } from '../../../demos/creative-demo/src/trends.mjs';
+import { createImageGateway } from '../../../demos/creative-demo/src/image-gateway.mjs';
+import { designIllustration } from '../../../demos/creative-demo/src/illustration.mjs';
 
 const schema = { type: 'object', properties: { value: { type: 'string' } }, required: ['value'], additionalProperties: false };
 const apps = new Map([
@@ -47,7 +47,7 @@ export function createServerRuntime({ env = process.env, gateway = createModelGa
     execute: async ({ analysis, trends }) => verifyTrendSelection({ analysis, trends }) });
   tools.register({ appId: 'demo-lab', name: 'echo', version: 1, inputSchema: schema, outputSchema: schema,
     permission: 'demo-read', risk: 'read', idempotent: true, execute: async ({ value }) => ({ value }) });
-  const fixture = fileURLToPath(new URL('../../../tools/fixtures/read-only-mcp-server.mjs', import.meta.url));
+  const fixture = fileURLToPath(new URL('../../../demos/read-only-mcp-server.mjs', import.meta.url));
   const connect = mcpConnector ?? createStdioMcpConnector({ catalog: {
     'local-fixture': { command: process.execPath, args: [fixture], credentialRef: 'local-fixture' },
   } });

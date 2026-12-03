@@ -7,7 +7,7 @@ import { loadWorkflowDraft } from '../scripts/draft-builder.mjs';
 import { createServerRuntime } from '../apps/server/src/runtime-factory.mjs';
 import { startWorkflowRun } from '@agent-workflow-studio/node-runtime';
 
-const apps = fileURLToPath(new URL('../apps/', import.meta.url));
+const apps = fileURLToPath(new URL('../demos/', import.meta.url));
 const dimensions = ['A', 'B', 'C', 'D'];
 const quiz = { title: 'Original quiz', intro: 'Explore your style', dimensions,
   questions: Array.from({ length: 7 }, (_, i) => ({ prompt: `Question ${i + 1}`,

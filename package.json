@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@10.34.5",
   "scripts": {
-    "demo": "node scripts/demo.mjs",
+    "demo": "node demos/preview.mjs",
     "dev:api": "node --env-file=.env.local --import tsx apps/server/src/main.ts",
     "dev:web": "pnpm build:sdk && vite --config apps/workbench/vite.config.ts",
     "db:setup-local": "node scripts/setup-local-db.mjs",

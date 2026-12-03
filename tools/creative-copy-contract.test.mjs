@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createServerRuntime } from '../apps/server/src/runtime-factory.mjs';
 import { createModelGateway } from '@agent-workflow-studio/model-gateway';
 
-const node = JSON.parse(await readFile(new URL('../apps/creative-demo/draft/nodes/copy.json', import.meta.url)));
+const node = JSON.parse(await readFile(new URL('../demos/creative-demo/draft/nodes/copy.json', import.meta.url)));
 const config = { ...node.config, prompt: 'Synthetic seasonal poster' };
 const copy = { headline: 'Winter lights', caption: 'An evening in the snow.',
   imagePrompt: 'A vertical paper collage in green and gold.', styleTags: ['collage'] };

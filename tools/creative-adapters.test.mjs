@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createTrendsProvider, verifyTrendSelection } from '../apps/creative-demo/src/trends.mjs';
-import { createImageGateway } from '../apps/creative-demo/src/image-gateway.mjs';
-import { validateQuiz } from '../apps/quiz-demo/src/validate.mjs';
+import { createTrendsProvider, verifyTrendSelection } from '../demos/creative-demo/src/trends.mjs';
+import { createImageGateway } from '../demos/creative-demo/src/image-gateway.mjs';
+import { validateQuiz } from '../demos/quiz-demo/src/validate.mjs';
 
 const rss = `<?xml version="1.0"?><rss><channel><item><title>Night sky festival</title>
   <link>https://example.org/night</link><pubDate>Wed, 11 Nov 2026 09:00:00 GMT</pubDate></item>

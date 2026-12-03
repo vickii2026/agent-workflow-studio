@@ -4,7 +4,7 @@
 
 This directory is a standalone, synthetic public project. This document describes the `workflow-core` package: its compiler accepts JSON-only workflow definitions and emits a frozen execution plan. The compiler itself does not run nodes, connect to external systems, or publish a service; the current repository also contains a separate Scheduler and Nest host.
 
-The two registrations in `apps/` are independent examples. Their `toolProvider` and `policyAdapter` exports remain placeholder interfaces and deny execution; the Nest host separately registers synthetic read-only tools and runs their workflows. This proves the compiler has no business-specific branches, but does **not** prove that the placeholder Provider/Policy interfaces are wired into the running service.
+The two registrations in `demos/` are independent examples. Their `toolProvider` and `policyAdapter` exports remain placeholder interfaces and deny execution; the Nest host separately registers synthetic read-only tools and runs their workflows. This proves the compiler has no business-specific branches, but does **not** prove that the placeholder Provider/Policy interfaces are wired into the running service.
 
 ## Compile Contract
 

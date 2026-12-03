@@ -33,7 +33,13 @@
 !/packages/*/src/**/*.tsx
 !/scripts/*.mjs
 !/tools/*.test.mjs
-!/tools/fixtures/read-only-mcp-server.mjs
+!/demos/README.md
+!/demos/*.mjs
+!/demos/*/package.json
+!/demos/*/src/**/*.mjs
+!/demos/*/draft/manifest.json
+!/demos/*/draft/order.json
+!/demos/*/draft/nodes/*.json
 !/eval/cases.json
 !/eval/quiz/paired.mjs
 

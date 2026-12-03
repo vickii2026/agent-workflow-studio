@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { inspectQuiz } from '../../apps/quiz-demo/src/validate.mjs';
+import { inspectQuiz } from '../../demos/quiz-demo/src/validate.mjs';
 
 // Synthetic, deliberately small regression set. No provider output or production data.
 export function cases() {

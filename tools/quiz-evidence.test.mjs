@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { inspectQuiz } from '../apps/quiz-demo/src/validate.mjs';
+import { inspectQuiz } from '../demos/quiz-demo/src/validate.mjs';
 import { cases, compare } from '../eval/quiz/paired.mjs';
 
 test('a repeated mapping has a stable location; a rejected repair never counts as a pass', async () => {

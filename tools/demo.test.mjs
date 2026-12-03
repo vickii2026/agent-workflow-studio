@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 
 test('offline demo compiles both registrations and pins a published version without execution', () => {
-  const output = execFileSync(process.execPath, ['scripts/demo.mjs'], {
+  const output = execFileSync(process.execPath, ['demos/preview.mjs'], {
     cwd: root,
     encoding: 'utf8',
     env: { PATH: process.env.PATH },

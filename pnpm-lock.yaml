@@ -51,24 +51,6 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
 
-  apps/config-review-demo: {}
-
-  apps/creative-demo:
-    dependencies:
-      '@resvg/resvg-js':
-        specifier: ^2.6.2
-        version: 2.6.2
-      fast-xml-parser:
-        specifier: ^5.12.0
-        version: 5.12.0
-      undici:
-        specifier: ^6.29.1
-        version: 6.29.1
-
-  apps/incident-analysis-agent: {}
-
-  apps/quiz-demo: {}
-
   apps/server:
     dependencies:
       '@agent-workflow-studio/agent-runtime':
@@ -125,6 +107,24 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+
+  demos/config-review-demo: {}
+
+  demos/creative-demo:
+    dependencies:
+      '@resvg/resvg-js':
+        specifier: ^2.6.2
+        version: 2.6.2
+      fast-xml-parser:
+        specifier: ^5.12.0
+        version: 5.12.0
+      undici:
+        specifier: ^6.29.1
+        version: 6.29.1
+
+  demos/incident-analysis-agent: {}
+
+  demos/quiz-demo: {}
 
   packages/agent-runtime:
     dependencies:

@@ -77,7 +77,7 @@ test('nested output reference is schema checked and resolves only completed ance
 });
 
 test('both independent demo drafts compile into stable published plans', async () => {
-  const root = fileURLToPath(new URL('../apps/', import.meta.url));
+  const root = fileURLToPath(new URL('../demos/', import.meta.url));
   for (const [folder, id] of [['quiz-demo', 'quiz-creation-demo'], ['creative-demo', 'creative-image-demo']]) {
     const { workflow, plan } = await loadWorkflowDraft(join(root, folder, 'draft'));
     assert.equal(workflow.id, id);

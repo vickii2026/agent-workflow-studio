@@ -8,11 +8,13 @@
 
 ## 案例：从主题到可用题库
 
+[全部业务示例与运行入口](demos/README.md)
+
 输入“周末旅行风格”，模型生成 7 道互动题，每题 4 个选项，分别映射到 4 个结果维度。对于展示题目和计算结果的业务页面，真正需要的不是一段通顺的文案，而是一份**可以正确计分的 JSON 素材**。
 
 `主题 → 生成结构化草稿 → 定位违规字段 → 校验维度映射 → 保存素材`
 
-例如，模型可能把同一题的两个选项都分到“探索型”。JSON 合法，每题也确实有四个选项，但业务计分已经失真。平台会在这次 Run 中留下 `DUPLICATE_DIMENSION /questions/0/options/1/dimension`，阻止该草稿入库。运营能定位到第 1 题第 2 个选项，开发能沿着同一 Run 核对生成结果；业务页面不必另写一套模型纠错逻辑。[流程定义](apps/quiz-demo/draft) · [校验器](apps/quiz-demo/src/validate.mjs) · [端到端测试](tools/demo-runtime.test.mjs)
+例如，模型可能把同一题的两个选项都分到“探索型”。JSON 合法，每题也确实有四个选项，但业务计分已经失真。平台会在这次 Run 中留下 `DUPLICATE_DIMENSION /questions/0/options/1/dimension`，阻止该草稿入库。运营能定位到第 1 题第 2 个选项，开发能沿着同一 Run 核对生成结果；业务页面不必另写一套模型纠错逻辑。[流程定义](demos/quiz-demo/draft) · [校验器](demos/quiz-demo/src/validate.mjs) · [端到端测试](tools/demo-runtime.test.mjs)
 
 **为什么不自动修好再发布？** 冲突在第 2 个选项被发现，不代表填错的一定是第 2 个。用同一套基准题的 7 个合成变体做配对实验：
 

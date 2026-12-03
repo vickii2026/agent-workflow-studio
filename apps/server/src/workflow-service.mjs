@@ -3,8 +3,8 @@ import { RuntimeError } from '@agent-workflow-studio/node-runtime';
 import { guestCanRun } from './guest-policy.mjs';
 import { createRunService } from './run-service.mjs';
 import { createServerRuntime } from './runtime-factory.mjs';
-import { manifest as configReview } from '../../config-review-demo/src/registration.mjs';
-import { manifest as incident } from '../../incident-analysis-agent/src/registration.mjs';
+import { manifest as configReview } from '../../../demos/config-review-demo/src/registration.mjs';
+import { manifest as incident } from '../../../demos/incident-analysis-agent/src/registration.mjs';
 
 const catalog = [
   { appId: 'editorial-demo', title: 'Editorial outline', workflowId: 'editorial-plan' },
